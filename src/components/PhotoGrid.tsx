@@ -1,15 +1,13 @@
 import { useEffect, useRef, useState } from "react";
-import photo1 from "@/assets/photo-1.webp";
 
 const PhotoGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Placeholder images - user will replace with their own
-  const photos = [{
+  // Placeholder videos - user will replace with their own
+  const videos = [{
     id: 1,
-    delay: 0,
-    src: photo1
+    delay: 0
   }, {
     id: 2,
     delay: 150
@@ -49,24 +47,19 @@ const PhotoGrid = () => {
         
         <div className="container mx-auto relative z-10">
           <div className="mb-20 animate-fade-in">
-            <h2 className="text-6xl md:text-8xl font-black text-center mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-tight">ITS 
-TIME?</h2>
+            <h2 className="text-6xl md:text-8xl font-black text-center mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-tight">VIDEO</h2>
             <div className="w-32 h-1 bg-gradient-to-r from-primary to-accent mx-auto" />
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6">
-            {photos.map(photo => <div key={photo.id} className={`group relative aspect-[3/4] rounded-xl overflow-hidden transform transition-all duration-700 ${isVisible ? "animate-slide-up" : "opacity-0 translate-y-20"}`} style={{
-            animationDelay: `${photo.delay}ms`
+            {videos.map(video => <div key={video.id} className={`group relative aspect-[3/4] rounded-xl overflow-hidden transform transition-all duration-700 ${isVisible ? "animate-slide-up" : "opacity-0 translate-y-20"}`} style={{
+            animationDelay: `${video.delay}ms`
           }}>
-              {/* Image container with gradient overlay */}
+                {/* Video container */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/40 via-accent/30 to-card">
-                  {photo.src ? (
-                    <img src={photo.src} alt={`Photo ${photo.id}`} className="w-full h-full object-cover" />
-                  ) : (
-                    <div className="w-full h-full flex items-center justify-center text-muted-foreground text-2xl font-bold">
-                      Photo {photo.id}
-                    </div>
-                  )}
+                  <div className="w-full h-full flex items-center justify-center text-muted-foreground text-2xl font-bold">
+                    Video {video.id}
+                  </div>
                 </div>
                 
                 {/* Hover overlay with glow */}
