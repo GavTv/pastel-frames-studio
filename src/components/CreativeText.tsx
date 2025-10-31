@@ -204,11 +204,11 @@ const CreativeText = () => {
   }, []);
 
   return (
-    <div ref={containerRef} className="relative w-full h-[200px] md:h-[300px] overflow-hidden">
+    <div ref={containerRef} className="relative w-screen h-[200px] md:h-[300px] overflow-hidden -mx-6 md:mx-0">
       <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" />
       <div className="absolute inset-0 z-10 bg-background mix-blend-screen pointer-events-none">
         <svg
-          className="w-[90%] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
+          className="w-full px-4 md:w-[90%] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"
           viewBox="0 0 1040 205.1"
           xmlns="http://www.w3.org/2000/svg"
         >
