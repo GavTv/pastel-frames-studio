@@ -39,7 +39,7 @@ const PhotoGrid = () => {
       <section
         id="photo"
         ref={sectionRef}
-        className="relative py-32 px-6 overflow-hidden"
+        className="relative py-32 px-6 overflow-hidden bg-transparent"
       >
         <div className="container mx-auto relative z-10">
           <div className="mb-20 animate-fade-in">
