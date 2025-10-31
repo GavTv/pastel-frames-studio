@@ -1,5 +1,4 @@
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
 
 const Navigation = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -21,33 +20,24 @@ const Navigation = () => {
 
   return (
     <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled ? "bg-background/95 backdrop-blur-md shadow-lg" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
+        isScrolled 
+          ? "bg-background/80 backdrop-blur-xl border-b border-primary/20 shadow-[0_4px_30px_rgba(255,0,127,0.1)]" 
+          : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-6 py-4">
-        <div className="flex items-center justify-center gap-8">
-          <Button
-            variant="ghost"
-            onClick={() => scrollToSection("home")}
-            className="text-lg font-medium hover:text-primary transition-colors"
-          >
-            Home
-          </Button>
-          <Button
-            variant="ghost"
-            onClick={() => scrollToSection("photo")}
-            className="text-lg font-medium hover:text-primary transition-colors"
-          >
-            Photo
-          </Button>
-          <Button
-            variant="ghost"
-            onClick={() => scrollToSection("video")}
-            className="text-lg font-medium hover:text-primary transition-colors"
-          >
-            Video
-          </Button>
+      <div className="container mx-auto px-6 py-6">
+        <div className="flex items-center justify-center gap-12">
+          {["home", "photo", "video"].map((section) => (
+            <button
+              key={section}
+              onClick={() => scrollToSection(section)}
+              className="relative text-xl font-bold uppercase tracking-wider text-foreground hover:text-primary transition-all duration-300 group"
+            >
+              {section}
+              <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent transition-all duration-300 group-hover:w-full" />
+            </button>
+          ))}
         </div>
       </div>
     </nav>

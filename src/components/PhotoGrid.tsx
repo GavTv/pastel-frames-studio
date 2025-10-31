@@ -7,11 +7,11 @@ const PhotoGrid = () => {
   // Placeholder images - user will replace with their own
   const photos = [
     { id: 1, delay: 0 },
-    { id: 2, delay: 100 },
-    { id: 3, delay: 200 },
-    { id: 4, delay: 300 },
-    { id: 5, delay: 400 },
-    { id: 6, delay: 500 },
+    { id: 2, delay: 150 },
+    { id: 3, delay: 300 },
+    { id: 4, delay: 150 },
+    { id: 5, delay: 300 },
+    { id: 6, delay: 450 },
   ];
 
   useEffect(() => {
@@ -35,27 +35,48 @@ const PhotoGrid = () => {
     <section
       id="photo"
       ref={sectionRef}
-      className="py-20 px-6 bg-gradient-to-b from-background to-secondary"
+      className="relative py-32 px-6 overflow-hidden"
     >
-      <div className="container mx-auto">
-        <h2 className="text-5xl md:text-6xl font-bold text-center mb-16 text-primary">
-          Photo Gallery
-        </h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+      {/* Background gradient */}
+      <div className="absolute inset-0 bg-gradient-to-b from-background via-card to-background" />
+      
+      {/* Decorative elements */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]" />
+      
+      <div className="container mx-auto relative z-10">
+        <div className="mb-20 animate-fade-in">
+          <h2 className="text-6xl md:text-8xl font-black text-center mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-tight">
+            Photo Gallery
+          </h2>
+          <div className="w-32 h-1 bg-gradient-to-r from-primary to-accent mx-auto" />
+        </div>
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {photos.map((photo) => (
             <div
               key={photo.id}
-              className={`aspect-[3/4] bg-gradient-to-br from-primary/20 to-accent/30 rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 hover:scale-105 ${
-                isVisible ? "animate-fade-in-scale" : "opacity-0"
+              className={`group relative aspect-[3/4] rounded-xl overflow-hidden transform transition-all duration-700 hover:scale-105 hover:rotate-1 ${
+                isVisible ? "animate-slide-up" : "opacity-0 translate-y-20"
               }`}
               style={{
                 animationDelay: `${photo.delay}ms`,
               }}
             >
-              {/* Placeholder - user will add their photos */}
-              <div className="w-full h-full flex items-center justify-center text-muted-foreground">
-                <span className="text-lg">Photo {photo.id}</span>
+              {/* Image container with gradient overlay */}
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/40 via-accent/30 to-card">
+                <div className="w-full h-full flex items-center justify-center text-muted-foreground text-2xl font-bold">
+                  Photo {photo.id}
+                </div>
               </div>
+              
+              {/* Hover overlay with glow */}
+              <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              
+              {/* Border glow effect */}
+              <div className="absolute inset-0 border-2 border-transparent group-hover:border-primary transition-all duration-500 rounded-xl" />
+              
+              {/* Corner accent */}
+              <div className="absolute top-4 right-4 w-12 h-12 border-t-2 border-r-2 border-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
             </div>
           ))}
         </div>

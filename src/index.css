@@ -8,50 +8,51 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Vanilla cream backgrounds */
-    --background: 40 60% 97%;
-    --foreground: 340 70% 25%;
+    /* Dark dramatic background */
+    --background: 0 0% 8%;
+    --foreground: 0 0% 98%;
 
-    /* Card styling */
-    --card: 0 0% 100%;
-    --card-foreground: 340 70% 25%;
+    /* Card styling with contrast */
+    --card: 0 0% 12%;
+    --card-foreground: 0 0% 98%;
 
-    --popover: 0 0% 100%;
-    --popover-foreground: 340 70% 25%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 0 0% 98%;
 
-    /* Vibrant pink primary */
-    --primary: 340 82% 65%;
+    /* Hot pink primary for maximum impact */
+    --primary: 330 100% 60%;
     --primary-foreground: 0 0% 100%;
 
-    /* Soft vanilla secondary */
-    --secondary: 40 50% 92%;
-    --secondary-foreground: 340 70% 25%;
+    /* Vanilla/cream secondary for contrast */
+    --secondary: 40 80% 85%;
+    --secondary-foreground: 0 0% 10%;
 
-    /* Muted tones */
-    --muted: 40 40% 90%;
-    --muted-foreground: 340 30% 50%;
+    /* Muted dark tones */
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 60%;
 
-    /* Pink accent */
-    --accent: 340 75% 75%;
-    --accent-foreground: 340 70% 25%;
+    /* Bright accent */
+    --accent: 320 90% 65%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
-    /* Soft borders */
-    --border: 40 30% 88%;
-    --input: 40 30% 88%;
-    --ring: 340 82% 65%;
+    /* Sharp borders */
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 330 100% 60%;
 
-    --radius: 1rem;
+    --radius: 0.5rem;
 
-    /* Gradient variables */
-    --gradient-pink: linear-gradient(135deg, hsl(340 82% 65%), hsl(330 75% 70%));
-    --gradient-vanilla: linear-gradient(180deg, hsl(40 60% 97%), hsl(40 50% 92%));
+    /* Dramatic gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(330 100% 60%) 0%, hsl(280 80% 50%) 50%, hsl(0 0% 8%) 100%);
+    --gradient-pink: linear-gradient(90deg, hsl(330 100% 60%), hsl(340 100% 65%));
+    --gradient-glow: radial-gradient(circle at center, hsl(330 100% 60% / 0.4), transparent 70%);
     
-    /* Shadows */
-    --shadow-soft: 0 4px 20px hsl(340 82% 65% / 0.1);
-    --shadow-hover: 0 8px 30px hsl(340 82% 65% / 0.2);
+    /* Strong shadows */
+    --shadow-neon: 0 0 20px hsl(330 100% 60% / 0.5), 0 0 40px hsl(330 100% 60% / 0.3);
+    --shadow-heavy: 0 10px 50px hsl(0 0% 0% / 0.8);
   }
 }
 
