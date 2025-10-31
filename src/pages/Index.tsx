@@ -1,5 +1,6 @@
 import Navigation from "@/components/Navigation";
 import HeroVideo from "@/components/HeroVideo";
+import VerticalText from "@/components/VerticalText";
 import PhotoGrid from "@/components/PhotoGrid";
 import PhotoCarousel from "@/components/PhotoCarousel";
 import VideoSection from "@/components/VideoSection";
@@ -10,6 +11,7 @@ const Index = () => {
     <div className="min-h-screen bg-background">
       <Navigation />
       <HeroVideo />
+      <VerticalText />
       <PhotoGrid />
       <PhotoCarousel />
       <VideoSection />
