@@ -26,8 +26,8 @@ const Navigation = () => {
           : "bg-transparent"
       }`}
     >
-      <div className="container mx-auto px-6 py-8">
-        <div className="flex items-center justify-center gap-20">
+      <div className="container mx-auto px-6 py-6">
+        <div className="flex items-center justify-center gap-8 md:gap-16">
           {[
             { id: "home", label: "HOME" },
             { id: "photo", label: "PHOTO" },
@@ -36,7 +36,7 @@ const Navigation = () => {
             <button
               key={section.id}
               onClick={() => scrollToSection(section.id)}
-              className="relative text-2xl font-black uppercase tracking-widest text-foreground hover:text-primary transition-all duration-300 group"
+              className="relative text-lg md:text-xl font-bold uppercase tracking-wide text-foreground hover:text-primary transition-all duration-300 group"
             >
               {section.label}
               <span className="absolute bottom-0 left-0 w-0 h-0.5 bg-gradient-to-r from-primary to-accent transition-all duration-300 group-hover:w-full" />
