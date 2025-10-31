@@ -14,13 +14,11 @@ const VerticalText = () => {
 
       const observer = new IntersectionObserver(
         (entries) => {
-          if (entries[0].isIntersecting) {
-            setVisibleLetters((prev) => {
-              const newState = [...prev];
-              newState[index] = true;
-              return newState;
-            });
-          }
+          setVisibleLetters((prev) => {
+            const newState = [...prev];
+            newState[index] = entries[0].isIntersecting;
+            return newState;
+          });
         },
         { threshold: 0.5 }
       );
