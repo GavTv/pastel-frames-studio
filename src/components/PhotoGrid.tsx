@@ -39,7 +39,7 @@ const PhotoGrid = () => {
     return () => observer.disconnect();
   }, []);
   return <>
-      <section id="photo" ref={sectionRef} className="relative py-32 px-6 overflow-hidden">
+      <section id="photo" ref={sectionRef} className="relative py-32 px-2 md:px-6 overflow-hidden">
         {/* Background gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-card to-background" />
         
@@ -53,7 +53,7 @@ TIME?</h2>
             <div className="w-32 h-1 bg-gradient-to-r from-primary to-accent mx-auto" />
           </div>
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6">
             {photos.map(photo => <div key={photo.id} onClick={() => setSelectedImage(photo.id)} className={`group relative aspect-[3/4] rounded-xl overflow-hidden transform transition-all duration-700 hover:scale-105 hover:rotate-1 cursor-pointer ${isVisible ? "animate-slide-up" : "opacity-0 translate-y-20"}`} style={{
             animationDelay: `${photo.delay}ms`
           }}>
