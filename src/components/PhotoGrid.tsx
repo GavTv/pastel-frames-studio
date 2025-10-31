@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from "react";
 import ImageModal from "./ImageModal";
-import CreativeText from "./CreativeText";
 
 const PhotoGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -39,11 +38,20 @@ const PhotoGrid = () => {
       <section
         id="photo"
         ref={sectionRef}
-        className="relative py-32 px-6 overflow-hidden bg-transparent"
+        className="relative py-32 px-6 overflow-hidden"
       >
+        {/* Background gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-background via-card to-background" />
+        
+        {/* Decorative elements */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]" />
+        
         <div className="container mx-auto relative z-10">
           <div className="mb-20 animate-fade-in">
-            <CreativeText />
+            <h2 className="text-6xl md:text-8xl font-black text-center mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-tight">
+              Photo Gallery
+            </h2>
+            <div className="w-32 h-1 bg-gradient-to-r from-primary to-accent mx-auto" />
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
