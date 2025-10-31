@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import video1 from "@/assets/video-1.mp4";
+import video1 from "@/assets/1.mp4";
+import video2 from "@/assets/2.mp4";
 
 const PhotoGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -12,7 +13,8 @@ const PhotoGrid = () => {
     src: video1
   }, {
     id: 2,
-    delay: 150
+    delay: 150,
+    src: video2
   }, {
     id: 3,
     delay: 300
