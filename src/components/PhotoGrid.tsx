@@ -1,13 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import video1 from "@/assets/video-1.mp4";
 
 const PhotoGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Placeholder videos - user will replace with their own
+  // Videos for the grid
   const videos = [{
     id: 1,
-    delay: 0
+    delay: 0,
+    src: video1
   }, {
     id: 2,
     delay: 150
@@ -56,11 +58,22 @@ const PhotoGrid = () => {
             animationDelay: `${video.delay}ms`
           }}>
                 {/* Video container */}
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/40 via-accent/30 to-card">
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground text-2xl font-bold">
-                    Video {video.id}
+                {video.src ? (
+                  <video 
+                    src={video.src} 
+                    className="w-full h-full object-cover"
+                    autoPlay
+                    loop
+                    muted
+                    playsInline
+                  />
+                ) : (
+                  <div className="absolute inset-0 bg-gradient-to-br from-primary/40 via-accent/30 to-card">
+                    <div className="w-full h-full flex items-center justify-center text-muted-foreground text-2xl font-bold">
+                      Video {video.id}
+                    </div>
                   </div>
-                </div>
+                )}
                 
                 {/* Hover overlay with glow */}
                 <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
