@@ -1,45 +1,45 @@
 import { useEffect, useRef, useState } from "react";
 import ImageModal from "./ImageModal";
-
 const PhotoGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
   const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   // Placeholder images - user will replace with their own
-  const photos = [
-    { id: 1, delay: 0 },
-    { id: 2, delay: 150 },
-    { id: 3, delay: 300 },
-    { id: 4, delay: 150 },
-    { id: 5, delay: 300 },
-    { id: 6, delay: 450 },
-  ];
-
+  const photos = [{
+    id: 1,
+    delay: 0
+  }, {
+    id: 2,
+    delay: 150
+  }, {
+    id: 3,
+    delay: 300
+  }, {
+    id: 4,
+    delay: 150
+  }, {
+    id: 5,
+    delay: 300
+  }, {
+    id: 6,
+    delay: 450
+  }];
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
+    const observer = new IntersectionObserver(entries => {
+      if (entries[0].isIntersecting) {
+        setIsVisible(true);
+      }
+    }, {
+      threshold: 0.1
+    });
     if (sectionRef.current) {
       observer.observe(sectionRef.current);
     }
-
     return () => observer.disconnect();
   }, []);
-
-  return (
-    <>
-      <section
-        id="photo"
-        ref={sectionRef}
-        className="relative py-32 px-6 overflow-hidden"
-      >
+  return <>
+      <section id="photo" ref={sectionRef} className="relative py-32 px-6 overflow-hidden">
         {/* Background gradient */}
         <div className="absolute inset-0 bg-gradient-to-b from-background via-card to-background" />
         
@@ -48,24 +48,15 @@ const PhotoGrid = () => {
         
         <div className="container mx-auto relative z-10">
           <div className="mb-20 animate-fade-in">
-            <h2 className="text-6xl md:text-8xl font-black text-center mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-tight">
-              Photo Gallery
-            </h2>
+            <h2 className="text-6xl md:text-8xl font-black text-center mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-tight">ITS 
+TIME?</h2>
             <div className="w-32 h-1 bg-gradient-to-r from-primary to-accent mx-auto" />
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {photos.map((photo) => (
-              <div
-                key={photo.id}
-                onClick={() => setSelectedImage(photo.id)}
-                className={`group relative aspect-[3/4] rounded-xl overflow-hidden transform transition-all duration-700 hover:scale-105 hover:rotate-1 cursor-pointer ${
-                  isVisible ? "animate-slide-up" : "opacity-0 translate-y-20"
-                }`}
-                style={{
-                  animationDelay: `${photo.delay}ms`,
-                }}
-              >
+            {photos.map(photo => <div key={photo.id} onClick={() => setSelectedImage(photo.id)} className={`group relative aspect-[3/4] rounded-xl overflow-hidden transform transition-all duration-700 hover:scale-105 hover:rotate-1 cursor-pointer ${isVisible ? "animate-slide-up" : "opacity-0 translate-y-20"}`} style={{
+            animationDelay: `${photo.delay}ms`
+          }}>
                 {/* Image container with gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/40 via-accent/30 to-card">
                   <div className="w-full h-full flex items-center justify-center text-muted-foreground text-2xl font-bold">
@@ -88,20 +79,13 @@ const PhotoGrid = () => {
                     Click to view
                   </div>
                 </div>
-              </div>
-            ))}
+              </div>)}
           </div>
         </div>
       </section>
 
       {/* Image Modal */}
-      <ImageModal
-        isOpen={selectedImage !== null}
-        onClose={() => setSelectedImage(null)}
-        imageId={selectedImage || 0}
-      />
-    </>
-  );
+      <ImageModal isOpen={selectedImage !== null} onClose={() => setSelectedImage(null)} imageId={selectedImage || 0} />
+    </>;
 };
-
 export default PhotoGrid;
