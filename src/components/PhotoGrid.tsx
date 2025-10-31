@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import photo1 from "@/assets/photo-1.webp";
 
 const PhotoGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -7,7 +8,8 @@ const PhotoGrid = () => {
   // Placeholder images - user will replace with their own
   const photos = [{
     id: 1,
-    delay: 0
+    delay: 0,
+    src: photo1
   }, {
     id: 2,
     delay: 150
@@ -56,11 +58,15 @@ TIME?</h2>
             {photos.map(photo => <div key={photo.id} className={`group relative aspect-[3/4] rounded-xl overflow-hidden transform transition-all duration-700 ${isVisible ? "animate-slide-up" : "opacity-0 translate-y-20"}`} style={{
             animationDelay: `${photo.delay}ms`
           }}>
-                {/* Image container with gradient overlay */}
+              {/* Image container with gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/40 via-accent/30 to-card">
-                  <div className="w-full h-full flex items-center justify-center text-muted-foreground text-2xl font-bold">
-                    Photo {photo.id}
-                  </div>
+                  {photo.src ? (
+                    <img src={photo.src} alt={`Photo ${photo.id}`} className="w-full h-full object-cover" />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-muted-foreground text-2xl font-bold">
+                      Photo {photo.id}
+                    </div>
+                  )}
                 </div>
                 
                 {/* Hover overlay with glow */}
