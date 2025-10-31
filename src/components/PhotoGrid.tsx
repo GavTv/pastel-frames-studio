@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import ImageModal from "./ImageModal";
+
 const PhotoGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
-  const [selectedImage, setSelectedImage] = useState<number | null>(null);
   const sectionRef = useRef<HTMLElement>(null);
 
   // Placeholder images - user will replace with their own
@@ -54,7 +53,7 @@ TIME?</h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2 md:gap-6">
-            {photos.map(photo => <div key={photo.id} onClick={() => setSelectedImage(photo.id)} className={`group relative aspect-[3/4] rounded-xl overflow-hidden transform transition-all duration-700 hover:scale-105 hover:rotate-1 cursor-pointer ${isVisible ? "animate-slide-up" : "opacity-0 translate-y-20"}`} style={{
+            {photos.map(photo => <div key={photo.id} className={`group relative aspect-[3/4] rounded-xl overflow-hidden transform transition-all duration-700 ${isVisible ? "animate-slide-up" : "opacity-0 translate-y-20"}`} style={{
             animationDelay: `${photo.delay}ms`
           }}>
                 {/* Image container with gradient overlay */}
@@ -72,20 +71,10 @@ TIME?</h2>
                 
                 {/* Corner accent */}
                 <div className="absolute top-4 right-4 w-12 h-12 border-t-2 border-r-2 border-primary opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                
-                {/* Click hint */}
-                <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  <div className="bg-primary/90 backdrop-blur-sm px-6 py-3 rounded-full text-background font-bold uppercase tracking-wider text-sm">
-                    Click to view
-                  </div>
-                </div>
               </div>)}
           </div>
         </div>
       </section>
-
-      {/* Image Modal */}
-      <ImageModal isOpen={selectedImage !== null} onClose={() => setSelectedImage(null)} imageId={selectedImage || 0} />
     </>;
 };
 export default PhotoGrid;
