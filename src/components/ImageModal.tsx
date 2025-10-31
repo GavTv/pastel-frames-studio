@@ -44,14 +44,14 @@ const ImageModal = ({ isOpen, onClose, imageId }: ImageModalProps) => {
 
       {/* Image container */}
       <div
-        className="relative max-w-[90vw] max-h-[90vh] animate-fade-in-scale"
+        className="relative w-[95vw] h-[95vh] animate-fade-in-scale"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Glow effect */}
         <div className="absolute inset-0 bg-primary/20 blur-[100px] animate-glow-pulse" />
 
         {/* Image placeholder */}
-        <div className="relative aspect-[3/4] w-auto h-[90vh] bg-gradient-to-br from-primary/40 via-accent/30 to-card rounded-xl overflow-hidden border-2 border-primary/50 shadow-[0_0_50px_rgba(255,0,127,0.5)]">
+        <div className="relative w-full h-full bg-gradient-to-br from-primary/40 via-accent/30 to-card rounded-xl overflow-hidden border-2 border-primary/50 shadow-[0_0_50px_rgba(255,0,127,0.5)]">
           <div className="w-full h-full flex items-center justify-center text-foreground">
             <div className="text-center">
               <div className="text-8xl font-black text-primary/60 mb-4">
