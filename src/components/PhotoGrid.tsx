@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import ImageModal from "./ImageModal";
+import CreativeText from "./CreativeText";
 
 const PhotoGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -48,10 +49,7 @@ const PhotoGrid = () => {
         
         <div className="container mx-auto relative z-10">
           <div className="mb-20 animate-fade-in">
-            <h2 className="text-6xl md:text-8xl font-black text-center mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-tight">
-              Photo Gallery
-            </h2>
-            <div className="w-32 h-1 bg-gradient-to-r from-primary to-accent mx-auto" />
+            <CreativeText />
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
