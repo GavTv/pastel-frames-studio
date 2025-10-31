@@ -16,15 +16,6 @@ const PhotoGrid = () => {
   }, {
     id: 3,
     delay: 300
-  }, {
-    id: 4,
-    delay: 150
-  }, {
-    id: 5,
-    delay: 300
-  }, {
-    id: 6,
-    delay: 450
   }];
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
@@ -49,7 +40,7 @@ const PhotoGrid = () => {
         
         <div className="container mx-auto relative z-10">
           <div className="mb-20 animate-fade-in">
-            <h2 className="text-6xl md:text-8xl font-black text-center mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-tight">VIDEO</h2>
+            <h2 className="text-6xl md:text-8xl font-black text-center mb-6 bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-tight">I am</h2>
             <div className="w-32 h-1 bg-gradient-to-r from-primary to-accent mx-auto" />
           </div>
           
