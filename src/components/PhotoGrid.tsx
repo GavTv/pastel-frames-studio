@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import video1 from "@/assets/1.mp4";
 import video2 from "@/assets/2.mp4";
+import video3 from "@/assets/3.mp4";
 
 const PhotoGrid = () => {
   const [isVisible, setIsVisible] = useState(false);
@@ -17,7 +18,8 @@ const PhotoGrid = () => {
     src: video2
   }, {
     id: 3,
-    delay: 300
+    delay: 300,
+    src: video3
   }];
   useEffect(() => {
     const observer = new IntersectionObserver(entries => {
