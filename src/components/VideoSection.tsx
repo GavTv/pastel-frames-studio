@@ -1,7 +1,9 @@
+import featuredVideo1 from "@/assets/featured-1.mp4";
+
 const VideoSection = () => {
   // Placeholder videos - user will add their own
   const videos = [
-    { id: 1, title: "Fashion Film" },
+    { id: 1, title: "Fashion Film", src: featuredVideo1 },
     { id: 2, title: "Beauty Campaign" },
     { id: 3, title: "Editorial Shoot" },
     { id: 4, title: "Behind the Scenes" }
@@ -36,17 +38,28 @@ const VideoSection = () => {
               className="group relative aspect-video rounded-xl overflow-hidden transform transition-all duration-700 hover:scale-105 animate-fade-in"
               style={{ animationDelay: `${index * 150}ms` }}
             >
-              {/* Video placeholder */}
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-card to-accent/30 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="w-20 h-20 mx-auto mb-4 border-4 border-primary rounded-full flex items-center justify-center group-hover:scale-110 group-hover:border-accent transition-all duration-500">
-                    <div className="w-0 h-0 border-t-8 border-t-transparent border-l-12 border-l-primary border-b-8 border-b-transparent ml-1 group-hover:border-l-accent transition-colors duration-500" />
+              {/* Video content */}
+              {video.src ? (
+                <video 
+                  src={video.src} 
+                  className="w-full h-full object-cover"
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                />
+              ) : (
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/30 via-card to-accent/30 flex items-center justify-center">
+                  <div className="text-center">
+                    <div className="w-20 h-20 mx-auto mb-4 border-4 border-primary rounded-full flex items-center justify-center group-hover:scale-110 group-hover:border-accent transition-all duration-500">
+                      <div className="w-0 h-0 border-t-8 border-t-transparent border-l-12 border-l-primary border-b-8 border-b-transparent ml-1 group-hover:border-l-accent transition-colors duration-500" />
+                    </div>
+                    <span className="text-2xl font-bold text-foreground/80 uppercase tracking-wider">
+                      {video.title}
+                    </span>
                   </div>
-                  <span className="text-2xl font-bold text-foreground/80 uppercase tracking-wider">
-                    {video.title}
-                  </span>
                 </div>
-              </div>
+              )}
               
               {/* Gradient overlay on hover */}
               <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
