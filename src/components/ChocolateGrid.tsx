@@ -117,7 +117,11 @@ const ChocolateGrid = () => {
                                 borderLeft: isRightColumn ? '1px solid rgba(255,255,255,0.2)' : 'none'
                               }}
                             >
-                              <div className="w-full h-full backdrop-blur-sm hover:opacity-80 transition-opacity" style={{ backgroundColor: '#000000' }} />
+                              <div className="w-full h-full backdrop-blur-sm hover:opacity-80 transition-opacity flex items-center justify-center" style={{ backgroundColor: '#000000' }}>
+                                {card.id === 0 && (
+                                  <span className="text-white text-4xl md:text-5xl lg:text-6xl font-bold">X</span>
+                                )}
+                              </div>
                             </div>
 
                             {/* Back side - part of the image */}
