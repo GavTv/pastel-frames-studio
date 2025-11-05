@@ -1,34 +1,52 @@
 import { useState } from "react";
+import photoPuzzle from "@/assets/photo-puzzle.jpeg";
 
 const ChocolateGrid = () => {
-  const [flippedCard, setFlippedCard] = useState<number | null>(null);
+  const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
 
   // Grid of cards with some positions empty (null = empty position)
   const cards = [
     // Row 1
-    { id: 0, image: `https://images.unsplash.com/photo-1500000000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 1, image: `https://images.unsplash.com/photo-1500001000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 2, image: `https://images.unsplash.com/photo-1500002000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 3, image: `https://images.unsplash.com/photo-1500003000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
+    { id: 0 },
+    { id: 1 },
+    { id: 2 },
+    { id: 3 },
     // Row 2
-    { id: 4, image: `https://images.unsplash.com/photo-1500004000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 5, image: `https://images.unsplash.com/photo-1500005000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 6, image: `https://images.unsplash.com/photo-1500006000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
+    { id: 4 },
+    { id: 5 },
+    { id: 6 },
     null, // Empty position
     // Row 3
-    { id: 8, image: `https://images.unsplash.com/photo-1500008000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 9, image: `https://images.unsplash.com/photo-1500009000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
+    { id: 8 },
+    { id: 9 },
     null, // Empty position
     null, // Empty position
     // Row 4
-    { id: 12, image: `https://images.unsplash.com/photo-1500012000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
+    { id: 12 },
     null, // Empty position
     null, // Empty position
     null, // Empty position
   ];
 
   const handleCardClick = (id: number) => {
-    setFlippedCard(flippedCard === id ? null : id);
+    setFlippedCards(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(id)) {
+        newSet.delete(id);
+      } else {
+        newSet.add(id);
+      }
+      return newSet;
+    });
+  };
+
+  // Calculate position for each card in the grid to show different parts of the image
+  const getImagePosition = (index: number) => {
+    const row = Math.floor(index / 4);
+    const col = index % 4;
+    const xPercent = (col / 3) * 100; // 3 columns max (4 grid positions - 1)
+    const yPercent = (row / 3) * 100; // 3 rows max (4 grid positions - 1)
+    return { backgroundPosition: `${xPercent}% ${yPercent}%` };
   };
 
   return (
@@ -47,7 +65,7 @@ const ChocolateGrid = () => {
                     className="relative w-full h-full transition-transform duration-700 ease-in-out"
                     style={{
                       transformStyle: "preserve-3d",
-                      transform: flippedCard === card.id ? "rotateY(180deg)" : "rotateY(0deg)"
+                      transform: flippedCards.has(card.id) ? "rotateY(180deg)" : "rotateY(0deg)"
                     }}
                   >
                     {/* Front side - closed card */}
@@ -61,21 +79,18 @@ const ChocolateGrid = () => {
                       <div className="w-full h-full bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-colors" />
                     </div>
 
-                    {/* Back side - image */}
+                    {/* Back side - part of the image */}
                     <div
                       className="absolute inset-0 overflow-hidden"
                       style={{
                         backfaceVisibility: "hidden",
                         WebkitBackfaceVisibility: "hidden",
-                        transform: "rotateY(180deg)"
+                        transform: "rotateY(180deg)",
+                        backgroundImage: `url(${photoPuzzle})`,
+                        backgroundSize: "400% 400%",
+                        ...getImagePosition(index)
                       }}
-                    >
-                      <img
-                        src={card.image}
-                        alt={`Card ${card.id + 1}`}
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
+                    />
                   </div>
                 </div>
               ) : (
