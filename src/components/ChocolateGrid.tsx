@@ -103,7 +103,7 @@ const ChocolateGrid = () => {
             ))}
           </div>
           
-          <div className="hidden lg:block">
+          <div className="lg:block">
             <AnimatedText />
           </div>
         </div>
