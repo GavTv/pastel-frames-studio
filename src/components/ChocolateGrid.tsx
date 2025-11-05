@@ -133,7 +133,7 @@ const ChocolateGrid = () => {
           </div>
           
           {/* Animated Text Block - 3 positions for words */}
-          <div className="flex flex-col justify-start gap-24 pt-8">
+          <div className="flex flex-col justify-start gap-32 pt-8">
             <div className={`transition-opacity duration-200 ${currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-4xl md:text-5xl lg:text-6xl"
