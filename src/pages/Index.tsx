@@ -2,7 +2,6 @@ import Navigation from "@/components/Navigation";
 import HeroVideo from "@/components/HeroVideo";
 import VerticalText from "@/components/VerticalText";
 import PhotoGrid from "@/components/PhotoGrid";
-import PhotoCarousel from "@/components/PhotoCarousel";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -12,7 +11,6 @@ const Index = () => {
       <HeroVideo />
       <VerticalText />
       <PhotoGrid />
-      <PhotoCarousel />
       <Footer />
     </div>
   );
