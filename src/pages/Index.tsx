@@ -15,8 +15,8 @@ const Index = () => {
       <VerticalText />
       <PhotoGrid />
       <FeaturedVideo />
-      <ChocolateGrid />
       <FeaturedVideo2 />
+      <ChocolateGrid />
       <Footer />
     </div>
   );
