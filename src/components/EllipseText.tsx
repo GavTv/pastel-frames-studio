@@ -68,14 +68,6 @@ const EllipseText = () => {
       style={{ backgroundColor: '#000000' }}
     >
       <div className="relative aspect-square" style={{ width: 'min(63vw, 63vh)' }}>
-        <a
-          href="https://vettvangur.is/games/2048"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="absolute inset-0 z-10"
-          aria-label="Открыть 2048"
-        />
-
         <svg
           ref={svgRef}
           viewBox="0 0 240 240"
