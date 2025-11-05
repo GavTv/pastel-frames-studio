@@ -8,47 +8,47 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Light vanilla/cream backgrounds */
-    --background: 40 40% 96%;
-    --foreground: 0 0% 20%;
+    /* Black background with white text */
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
 
     /* Card styling */
-    --card: 0 0% 98%;
-    --card-foreground: 0 0% 20%;
+    --card: 0 0% 10%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 0 0% 98%;
-    --popover-foreground: 0 0% 20%;
+    --popover: 0 0% 10%;
+    --popover-foreground: 0 0% 100%;
 
-    /* Soft gray primary */
-    --primary: 0 0% 35%;
-    --primary-foreground: 0 0% 98%;
+    /* White primary */
+    --primary: 0 0% 100%;
+    --primary-foreground: 0 0% 0%;
 
-    /* Light vanilla secondary */
-    --secondary: 40 30% 92%;
-    --secondary-foreground: 0 0% 25%;
+    /* Dark secondary */
+    --secondary: 0 0% 15%;
+    --secondary-foreground: 0 0% 100%;
 
-    /* Soft muted tones */
-    --muted: 40 20% 88%;
-    --muted-foreground: 0 0% 50%;
+    /* Dark muted tones */
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 70%;
 
-    /* Light gray accent */
-    --accent: 40 25% 90%;
-    --accent-foreground: 0 0% 25%;
+    /* Dark accent */
+    --accent: 0 0% 20%;
+    --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    /* Subtle borders */
-    --border: 40 20% 85%;
-    --input: 40 20% 85%;
-    --ring: 0 0% 35%;
+    /* Dark borders */
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 0 0% 100%;
 
     --radius: 0.5rem;
 
-    /* Subtle gradients */
-    --gradient-hero: linear-gradient(135deg, hsl(40 40% 96%) 0%, hsl(40 30% 92%) 100%);
-    --gradient-vanilla: linear-gradient(180deg, hsl(40 40% 96%), hsl(40 30% 92%));
-    --gradient-subtle: radial-gradient(circle at center, hsl(40 30% 90% / 0.5), transparent 70%);
+    /* Dark gradients */
+    --gradient-hero: linear-gradient(135deg, hsl(0 0% 0%) 0%, hsl(0 0% 10%) 100%);
+    --gradient-vanilla: linear-gradient(180deg, hsl(0 0% 0%), hsl(0 0% 10%));
+    --gradient-subtle: radial-gradient(circle at center, hsl(0 0% 20% / 0.5), transparent 70%);
     
     /* Soft shadows */
     --shadow-soft: 0 2px 10px hsl(0 0% 0% / 0.05);
