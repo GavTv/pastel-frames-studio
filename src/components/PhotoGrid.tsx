@@ -35,9 +35,9 @@ const PhotoGrid = () => {
     return () => observer.disconnect();
   }, []);
   return <>
-      <section id="photo" ref={sectionRef} className="relative pt-32 pb-0 px-2 md:px-6 overflow-hidden bg-black">
+      <section id="photo" ref={sectionRef} className="relative pt-32 pb-0 px-2 md:px-6 overflow-hidden" style={{ backgroundColor: '#000000' }}>
         {/* Decorative elements */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[150px]" />
         
         <div className="container mx-auto relative z-10">
           <div className="mb-20 animate-fade-in">
