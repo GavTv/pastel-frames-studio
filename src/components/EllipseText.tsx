@@ -65,7 +65,7 @@ const EllipseText = () => {
   return (
     <section 
       className="relative py-12 md:py-20 flex items-center justify-center overflow-hidden"
-      style={{ backgroundColor: '#121212' }}
+      style={{ backgroundColor: '#000000' }}
     >
       <div className="relative aspect-square" style={{ width: 'min(63vw, 63vh)' }}>
         <a
