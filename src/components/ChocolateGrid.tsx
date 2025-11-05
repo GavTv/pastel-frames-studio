@@ -18,13 +18,13 @@ const ChocolateGrid = () => {
     // Row 3
     { id: 8, image: `https://images.unsplash.com/photo-1500008000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
     { id: 9, image: `https://images.unsplash.com/photo-1500009000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 10, image: `https://images.unsplash.com/photo-1500010000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 11, image: `https://images.unsplash.com/photo-1500011000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
+    null, // Empty position
+    null, // Empty position
     // Row 4
     { id: 12, image: `https://images.unsplash.com/photo-1500012000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 13, image: `https://images.unsplash.com/photo-1500013000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 14, image: `https://images.unsplash.com/photo-1500014000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
-    { id: 15, image: `https://images.unsplash.com/photo-1500015000000-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop` },
+    null, // Empty position
+    null, // Empty position
+    null, // Empty position
   ];
 
   const handleCardClick = (id: number) => {
