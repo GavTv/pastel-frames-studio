@@ -4,6 +4,7 @@ import VerticalText from "@/components/VerticalText";
 import PhotoGrid from "@/components/PhotoGrid";
 import FeaturedVideo from "@/components/FeaturedVideo";
 import ChocolateGrid from "@/components/ChocolateGrid";
+import FeaturedVideo2 from "@/components/FeaturedVideo2";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -15,6 +16,7 @@ const Index = () => {
       <PhotoGrid />
       <FeaturedVideo />
       <ChocolateGrid />
+      <FeaturedVideo2 />
       <Footer />
     </div>
   );
