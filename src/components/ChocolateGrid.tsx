@@ -4,7 +4,7 @@ const ChocolateGrid = () => {
   const [flippedCard, setFlippedCard] = useState<number | null>(null);
 
   // Grid of cards - you can adjust the number of cards
-  const cards = Array.from({ length: 12 }, (_, i) => ({
+  const cards = Array.from({ length: 16 }, (_, i) => ({
     id: i,
     // Placeholder images - replace with actual images
     image: `https://images.unsplash.com/photo-${1500000000000 + i * 1000000}-${Math.random().toString(36).substring(7)}?w=400&h=400&fit=crop`
