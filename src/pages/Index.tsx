@@ -4,6 +4,7 @@ import VerticalText from "@/components/VerticalText";
 import PhotoGrid from "@/components/PhotoGrid";
 import VerticalText2 from "@/components/VerticalText2";
 import ChocolateGrid from "@/components/ChocolateGrid";
+import EllipseText from "@/components/EllipseText";
 import Footer from "@/components/Footer";
 
 const Index = () => {
@@ -15,6 +16,7 @@ const Index = () => {
       <PhotoGrid />
       <VerticalText2 />
       <ChocolateGrid />
+      <EllipseText />
       <Footer />
     </div>
   );
