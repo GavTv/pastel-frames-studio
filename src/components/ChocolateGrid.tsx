@@ -1,9 +1,23 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import photoPuzzle from "@/assets/photo-puzzle.jpeg";
-import AnimatedText from "./AnimatedText";
 
 const ChocolateGrid = () => {
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [isVisible, setIsVisible] = useState(true);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setIsVisible(false);
+      
+      setTimeout(() => {
+        setCurrentIndex((prev) => (prev + 1) % 3);
+        setIsVisible(true);
+      }, 200);
+    }, 1000);
+
+    return () => clearInterval(interval);
+  }, []);
 
   // Grid of cards with some positions empty (null = empty position)
   const cards = [
@@ -61,11 +75,11 @@ const ChocolateGrid = () => {
   return (
     <section className="py-12 md:py-20 px-2 md:px-4 bg-background">
       <div className="max-w-sm sm:max-w-md md:max-w-5xl lg:max-w-7xl mx-auto">
-        <div className="flex flex-col gap-0">
-          {rows.map((row, rowIndex) => (
-            <div key={rowIndex} className="flex items-center gap-8">
-              {/* Cards */}
-              <div className="flex gap-px">
+        <div className="flex gap-8 items-start">
+          {/* Cards Grid */}
+          <div className="flex flex-col gap-0">
+            {rows.map((row, rowIndex) => (
+              <div key={rowIndex} className="flex gap-px">
                 {row.map((card, cardIndex) => {
                   const index = rowIndex * 4 + cardIndex;
                   return (
@@ -115,15 +129,36 @@ const ChocolateGrid = () => {
                   );
                 })}
               </div>
-              
-              {/* Animated Text - only for first 3 rows */}
-              {rowIndex < 3 && (
-                <div className="flex-1">
-                  <AnimatedText />
-                </div>
-              )}
+            ))}
+          </div>
+          
+          {/* Animated Text Block - 3 positions for words */}
+          <div className="flex flex-col justify-start gap-24 pt-8">
+            <div className={`transition-opacity duration-200 ${currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
+              <div
+                className="text-4xl md:text-5xl lg:text-6xl"
+                style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
+              >
+                Do
+              </div>
             </div>
-          ))}
+            <div className={`transition-opacity duration-200 ${currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
+              <div
+                className="text-4xl md:text-5xl lg:text-6xl"
+                style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
+              >
+                or
+              </div>
+            </div>
+            <div className={`transition-opacity duration-200 ${currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
+              <div
+                className="text-4xl md:text-5xl lg:text-6xl"
+                style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
+              >
+                love?
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
