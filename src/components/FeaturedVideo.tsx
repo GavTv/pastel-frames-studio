@@ -18,17 +18,6 @@ const FeaturedVideo = () => {
         animationDelay: "1s"
       }} />
       
-      {/* Content overlay */}
-      <div className="absolute inset-0 flex items-center justify-center">
-        <div className="text-center px-8 z-10">
-          <p className="text-2xl md:text-4xl font-light text-foreground/90 animate-fade-in uppercase tracking-widest drop-shadow-2xl" style={{
-            animationDelay: "0.3s"
-          }}>
-            Fashion • Beauty • Art
-          </p>
-        </div>
-      </div>
-
       {/* Scroll indicator */}
       <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce z-10">
         
