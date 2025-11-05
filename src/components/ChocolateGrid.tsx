@@ -13,8 +13,8 @@ const ChocolateGrid = () => {
       setTimeout(() => {
         setCurrentIndex((prev) => (prev + 1) % 3);
         setIsVisible(true);
-      }, 200);
-    }, 1000);
+      }, 500);
+    }, 1500);
 
     return () => clearInterval(interval);
   }, []);
@@ -134,7 +134,7 @@ const ChocolateGrid = () => {
           
           {/* Animated Text Block - 3 positions for words */}
           <div className="flex flex-col justify-start gap-32 pt-8">
-            <div className={`transition-opacity duration-200 ${currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-500 ${isVisible && currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
@@ -142,7 +142,7 @@ const ChocolateGrid = () => {
                 Do
               </div>
             </div>
-            <div className={`transition-opacity duration-200 ${currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-500 ${isVisible && currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
@@ -150,7 +150,7 @@ const ChocolateGrid = () => {
                 or
               </div>
             </div>
-            <div className={`transition-opacity duration-200 ${currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-500 ${isVisible && currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
