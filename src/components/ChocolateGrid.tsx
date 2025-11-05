@@ -5,7 +5,6 @@ const ChocolateGrid = () => {
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
   const [currentIndex, setCurrentIndex] = useState(0);
   const [currentCycle, setCurrentCycle] = useState(0);
-  const [isVisible, setIsVisible] = useState(true);
 
   const wordSets = [
     ["Do", "or", "love?"],
@@ -14,19 +13,14 @@ const ChocolateGrid = () => {
 
   useEffect(() => {
     const interval = setInterval(() => {
-      setIsVisible(false);
-      
-      setTimeout(() => {
-        setCurrentIndex((prev) => {
-          const nextIndex = prev + 1;
-          if (nextIndex >= wordSets[currentCycle].length) {
-            setCurrentCycle((cycle) => (cycle + 1) % wordSets.length);
-            return 0;
-          }
-          return nextIndex;
-        });
-        setIsVisible(true);
-      }, 400);
+      setCurrentIndex((prev) => {
+        const nextIndex = prev + 1;
+        if (nextIndex >= wordSets[currentCycle].length) {
+          setCurrentCycle((cycle) => (cycle + 1) % wordSets.length);
+          return 0;
+        }
+        return nextIndex;
+      });
     }, 1200);
 
     return () => clearInterval(interval);
@@ -147,7 +141,7 @@ const ChocolateGrid = () => {
           
           {/* Animated Text Block - 3 positions for words */}
           <div className="flex flex-col justify-start gap-32 pt-8">
-            <div className={`transition-opacity duration-500 ${isVisible && currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-700 ${currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
@@ -155,7 +149,7 @@ const ChocolateGrid = () => {
                 {wordSets[currentCycle][0]}
               </div>
             </div>
-            <div className={`transition-opacity duration-500 ${isVisible && currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-700 ${currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
@@ -163,7 +157,7 @@ const ChocolateGrid = () => {
                 {wordSets[currentCycle][1]}
               </div>
             </div>
-            <div className={`transition-opacity duration-500 ${isVisible && currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-700 ${currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
