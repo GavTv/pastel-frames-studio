@@ -27,9 +27,9 @@ const AnimatedText = () => {
   }, []);
 
   return (
-    <div className="flex items-center justify-center min-h-[400px]">
+    <div className="flex items-center justify-start h-full">
       <div
-        className={`text-6xl md:text-8xl transition-opacity duration-200 ${
+        className={`text-4xl md:text-5xl lg:text-6xl transition-opacity duration-200 ${
           isVisible ? "opacity-100" : "opacity-0"
         }`}
         style={{ fontFamily: "'Gretchen Fuemen', cursive" }}

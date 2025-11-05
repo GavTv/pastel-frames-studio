@@ -50,62 +50,78 @@ const ChocolateGrid = () => {
     return { backgroundPosition: `${xPercent}% ${yPercent}%` };
   };
 
+  // Create rows of cards (2 cards per row)
+  const rows = [
+    [cards[0], cards[1]],
+    [cards[4], cards[5]],
+    [cards[8], cards[9]],
+    [cards[12], cards[13]]
+  ];
+
   return (
     <section className="py-12 md:py-20 px-2 md:px-4 bg-background">
       <div className="max-w-sm sm:max-w-md md:max-w-5xl lg:max-w-7xl mx-auto">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
-          <div className="grid grid-cols-4 gap-px">
-          {cards.map((card, index) => (
-            <div key={index} className="aspect-square">
-              {card ? (
-                <div
-                  className="w-full h-full cursor-pointer"
-                  onClick={() => handleCardClick(card.id)}
-                  style={{ perspective: "1000px" }}
-                >
-                  <div
-                    className="relative w-full h-full transition-transform duration-700 ease-in-out"
-                    style={{
-                      transformStyle: "preserve-3d",
-                      transform: flippedCards.has(card.id) ? "rotateY(180deg)" : "rotateY(0deg)"
-                    }}
-                  >
-                    {/* Front side - closed card */}
-                    <div
-                      className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 border border-border flex items-center justify-center"
-                      style={{
-                        backfaceVisibility: "hidden",
-                        WebkitBackfaceVisibility: "hidden"
-                      }}
-                    >
-                      <div className="w-full h-full bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-colors" />
-                    </div>
+        <div className="flex flex-col gap-0">
+          {rows.map((row, rowIndex) => (
+            <div key={rowIndex} className="flex items-center gap-8">
+              {/* Cards */}
+              <div className="flex gap-px">
+                {row.map((card, cardIndex) => {
+                  const index = rowIndex * 4 + cardIndex;
+                  return (
+                    <div key={cardIndex} className="aspect-square w-32 sm:w-40 md:w-48 lg:w-56">
+                      {card ? (
+                        <div
+                          className="w-full h-full cursor-pointer"
+                          onClick={() => handleCardClick(card.id)}
+                          style={{ perspective: "1000px" }}
+                        >
+                          <div
+                            className="relative w-full h-full transition-transform duration-700 ease-in-out"
+                            style={{
+                              transformStyle: "preserve-3d",
+                              transform: flippedCards.has(card.id) ? "rotateY(180deg)" : "rotateY(0deg)"
+                            }}
+                          >
+                            {/* Front side - closed card */}
+                            <div
+                              className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 border border-border flex items-center justify-center"
+                              style={{
+                                backfaceVisibility: "hidden",
+                                WebkitBackfaceVisibility: "hidden"
+                              }}
+                            >
+                              <div className="w-full h-full bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-colors" />
+                            </div>
 
-                    {/* Back side - part of the image */}
-                    <div
-                      className="absolute inset-0 overflow-hidden"
-                      style={{
-                        backfaceVisibility: "hidden",
-                        WebkitBackfaceVisibility: "hidden",
-                        transform: "rotateY(180deg)",
-                        backgroundImage: `url(${photoPuzzle})`,
-                        backgroundSize: "400% 400%",
-                        ...getImagePosition(index)
-                      }}
-                    />
-                  </div>
-                </div>
-              ) : (
-                // Empty space
-                <div className="w-full h-full" />
-              )}
+                            {/* Back side - part of the image */}
+                            <div
+                              className="absolute inset-0 overflow-hidden"
+                              style={{
+                                backfaceVisibility: "hidden",
+                                WebkitBackfaceVisibility: "hidden",
+                                transform: "rotateY(180deg)",
+                                backgroundImage: `url(${photoPuzzle})`,
+                                backgroundSize: "400% 400%",
+                                ...getImagePosition(index)
+                              }}
+                            />
+                          </div>
+                        </div>
+                      ) : (
+                        <div className="w-full h-full" />
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+              
+              {/* Animated Text */}
+              <div className="flex-1">
+                <AnimatedText />
+              </div>
             </div>
-            ))}
-          </div>
-          
-          <div className="lg:block">
-            <AnimatedText />
-          </div>
+          ))}
         </div>
       </div>
     </section>
