@@ -10,20 +10,20 @@ const ChocolateGrid = () => {
     { id: 0 },
     { id: 1 },
     { id: 2 },
-    { id: 3 },
+    null, // Empty position
     // Row 2
+    { id: 3 },
     { id: 4 },
     { id: 5 },
     { id: 6 },
-    null, // Empty position
     // Row 3
+    { id: 7 },
     { id: 8 },
-    { id: 9 },
     null, // Empty position
     null, // Empty position
     // Row 4
-    { id: 12 },
-    null, // Empty position
+    { id: 9 },
+    { id: 10 },
     null, // Empty position
     null, // Empty position
   ];
