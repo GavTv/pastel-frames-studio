@@ -80,7 +80,7 @@ const ChocolateGrid = () => {
   ];
 
   return (
-    <section className="py-12 md:py-20 px-2 md:px-4 bg-background">
+    <section className="py-12 md:py-20 px-2 md:px-4" style={{ backgroundColor: '#000000' }}>
       <div className="max-w-sm sm:max-w-md md:max-w-5xl lg:max-w-7xl mx-auto">
         <div className="flex gap-8 items-start">
           {/* Cards Grid */}
