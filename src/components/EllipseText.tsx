@@ -15,7 +15,7 @@ const EllipseText = () => {
     gsap.set(path, { attr: { fill: "none", id: pathId, stroke: "none" } });
 
     // Insert text and textPath elements
-    const text = "Do or love? Or maybe yes? ";
+    const text = " почему такая красота нас заставляет мучиться и кричать а не любить  ";
     const textElement = document.createElementNS("http://www.w3.org/2000/svg", "text");
     
     const textPath1 = document.createElementNS("http://www.w3.org/2000/svg", "textPath");
@@ -38,6 +38,7 @@ const EllipseText = () => {
       attr: {
         fontSize: isIPhone ? "19px" : "17px",
         letterSpacing: "-0.47px",
+        fill: "#fff",
       },
     });
 
@@ -47,12 +48,12 @@ const EllipseText = () => {
     gsap.fromTo(
       textPath1,
       { attr: { startOffset: "0%" } },
-      { attr: { startOffset: "-100%" }, ...props }
+      { attr: { startOffset: "100%" }, ...props }
     );
 
     gsap.fromTo(
       textPath2,
-      { attr: { startOffset: "100%" } },
+      { attr: { startOffset: "-100%" } },
       { attr: { startOffset: "0%" }, ...props }
     );
 
@@ -63,10 +64,10 @@ const EllipseText = () => {
 
   return (
     <section 
-      className="relative py-12 md:py-20 flex items-center justify-center min-h-screen overflow-hidden"
+      className="relative py-12 md:py-20 flex items-center justify-center overflow-hidden"
       style={{ backgroundColor: '#121212' }}
     >
-      <div className="relative w-[63vmin] aspect-square">
+      <div className="relative aspect-square" style={{ width: 'min(63vw, 63vh)' }}>
         <a
           href="https://vettvangur.is/games/2048"
           target="_blank"
