@@ -8,24 +8,24 @@ const ChocolateGrid = () => {
   const cards = [
     // Row 1
     { id: 0 },
+    null, // Empty position
+    null, // Empty position
     { id: 1 },
+    // Row 2
     { id: 2 },
     null, // Empty position
-    // Row 2
+    null, // Empty position
     { id: 3 },
-    { id: 4 },
-    { id: 5 },
-    { id: 6 },
     // Row 3
-    { id: 7 },
-    { id: 8 },
+    { id: 4 },
     null, // Empty position
     null, // Empty position
+    { id: 5 },
     // Row 4
-    { id: 9 },
-    { id: 10 },
+    { id: 6 },
     null, // Empty position
     null, // Empty position
+    { id: 7 },
   ];
 
   const handleCardClick = (id: number) => {
