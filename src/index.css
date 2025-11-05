@@ -53,6 +53,11 @@ All colors MUST be HSL.
     /* Soft shadows */
     --shadow-soft: 0 2px 10px hsl(0 0% 0% / 0.05);
     --shadow-medium: 0 4px 20px hsl(0 0% 0% / 0.08);
+    
+    /* Vanilla and pink colors for footer animation */
+    --vanilla: 48 100% 95%;
+    --soft-pink: 340 100% 85%;
+    --pink-glow: 340 100% 75%;
   }
 }
 

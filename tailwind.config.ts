@@ -95,6 +95,26 @@ export default {
         "rotate-slow": {
           "0%": { transform: "rotate(0deg)" },
           "100%": { transform: "rotate(360deg)" }
+        },
+        "ribbon-to-ring": {
+          "0%": {
+            width: "100%",
+            borderRadius: "0"
+          },
+          "100%": {
+            width: "80px",
+            borderRadius: "50%"
+          }
+        },
+        "pulse-ring": {
+          "0%, 100%": {
+            transform: "scale(1)",
+            opacity: "1"
+          },
+          "50%": {
+            transform: "scale(1.05)",
+            opacity: "0.8"
+          }
         }
       },
       animation: {
@@ -105,7 +125,9 @@ export default {
         "slide-up": "slide-up 0.7s ease-out",
         "glow-pulse": "glow-pulse 2s ease-in-out infinite",
         "float": "float 4s ease-in-out infinite",
-        "rotate-slow": "rotate-slow 20s linear infinite"
+        "rotate-slow": "rotate-slow 20s linear infinite",
+        "ribbon-to-ring": "ribbon-to-ring 1s ease-out forwards",
+        "pulse-ring": "pulse-ring 2s ease-in-out infinite",
       },
     },
   },
