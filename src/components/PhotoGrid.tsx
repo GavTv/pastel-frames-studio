@@ -35,7 +35,7 @@ const PhotoGrid = () => {
     return () => observer.disconnect();
   }, []);
   return <>
-      <section id="photo" ref={sectionRef} className="relative py-32 px-2 md:px-6 overflow-hidden bg-black">
+      <section id="photo" ref={sectionRef} className="relative pt-32 pb-0 px-2 md:px-6 overflow-hidden bg-black">
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]" />
         
