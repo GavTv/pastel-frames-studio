@@ -52,7 +52,7 @@ const ChocolateGrid = () => {
   return (
     <section className="py-12 md:py-20 px-2 md:px-4 bg-background">
       <div className="max-w-sm sm:max-w-md md:max-w-5xl lg:max-w-7xl mx-auto">
-        <div className="grid grid-cols-4 gap-1">
+        <div className="grid grid-cols-4 gap-px">
           {cards.map((card, index) => (
             <div key={index} className="aspect-square">
               {card ? (
