@@ -26,8 +26,8 @@ const ChocolateGrid = () => {
           return nextIndex;
         });
         setIsVisible(true);
-      }, 500);
-    }, 1500);
+      }, 400);
+    }, 1200);
 
     return () => clearInterval(interval);
   }, [currentCycle]);
