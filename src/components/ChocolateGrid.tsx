@@ -4,20 +4,33 @@ import photoPuzzle from "@/assets/photo-puzzle.jpeg";
 const ChocolateGrid = () => {
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
   const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentCycle, setCurrentCycle] = useState(0);
   const [isVisible, setIsVisible] = useState(true);
+
+  const wordSets = [
+    ["Do", "or", "love?"],
+    ["Or", "maybe", "yes?"]
+  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
       setIsVisible(false);
       
       setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % 3);
+        setCurrentIndex((prev) => {
+          const nextIndex = prev + 1;
+          if (nextIndex >= wordSets[currentCycle].length) {
+            setCurrentCycle((cycle) => (cycle + 1) % wordSets.length);
+            return 0;
+          }
+          return nextIndex;
+        });
         setIsVisible(true);
-      }, 1000);
-    }, 2500);
+      }, 500);
+    }, 1500);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [currentCycle]);
 
   // Grid of cards with some positions empty (null = empty position)
   const cards = [
@@ -134,28 +147,28 @@ const ChocolateGrid = () => {
           
           {/* Animated Text Block - 3 positions for words */}
           <div className="flex flex-col justify-start gap-32 pt-8">
-            <div className={`transition-opacity duration-1000 ${isVisible && currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-500 ${isVisible && currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
-                Do
+                {wordSets[currentCycle][0]}
               </div>
             </div>
-            <div className={`transition-opacity duration-1000 ${isVisible && currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-500 ${isVisible && currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
-                or
+                {wordSets[currentCycle][1]}
               </div>
             </div>
-            <div className={`transition-opacity duration-1000 ${isVisible && currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-500 ${isVisible && currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
               <div
                 className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
-                love?
+                {wordSets[currentCycle][2]}
               </div>
             </div>
           </div>
