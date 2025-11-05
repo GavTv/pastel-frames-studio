@@ -33,7 +33,7 @@ const VerticalText2 = () => {
   }, []);
 
   return (
-    <section className="relative py-8 flex items-center justify-center">
+    <section className="relative py-2 flex items-center justify-center">
       <div className="flex flex-col items-center gap-4">
         {letters.map((letter, index) => (
           <div
