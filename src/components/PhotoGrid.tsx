@@ -35,10 +35,7 @@ const PhotoGrid = () => {
     return () => observer.disconnect();
   }, []);
   return <>
-      <section id="photo" ref={sectionRef} className="relative py-32 px-2 md:px-6 overflow-hidden">
-        {/* Background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-b from-background via-card to-background" />
-        
+      <section id="photo" ref={sectionRef} className="relative py-32 px-2 md:px-6 overflow-hidden bg-black">
         {/* Decorative elements */}
         <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-primary/10 rounded-full blur-[150px]" />
         
