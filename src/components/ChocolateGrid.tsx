@@ -50,11 +50,12 @@ const ChocolateGrid = () => {
     return { backgroundPosition: `${xPercent}% ${yPercent}%` };
   };
 
-  // Create rows of cards (2 cards per row)
+  // Create rows of cards (2 cards per row, 4 rows total)
   const rows = [
     [cards[0], cards[1]],
     [cards[4], cards[5]],
-    [cards[8], cards[9]]
+    [cards[8], cards[9]],
+    [cards[12], cards[13]]
   ];
 
   return (
@@ -115,10 +116,12 @@ const ChocolateGrid = () => {
                 })}
               </div>
               
-              {/* Animated Text */}
-              <div className="flex-1">
-                <AnimatedText />
-              </div>
+              {/* Animated Text - only for first 3 rows */}
+              {rowIndex < 3 && (
+                <div className="flex-1">
+                  <AnimatedText />
+                </div>
+              )}
             </div>
           ))}
         </div>
