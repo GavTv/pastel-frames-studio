@@ -52,18 +52,18 @@ const ChocolateGrid = () => {
                   >
                     {/* Front side - closed card */}
                     <div
-                      className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 rounded-lg border border-border flex items-center justify-center"
+                      className="absolute inset-0 bg-gradient-to-br from-primary/20 to-accent/20 border border-border flex items-center justify-center"
                       style={{
                         backfaceVisibility: "hidden",
                         WebkitBackfaceVisibility: "hidden"
                       }}
                     >
-                      <div className="w-full h-full bg-card/50 rounded-lg backdrop-blur-sm hover:bg-card/70 transition-colors" />
+                      <div className="w-full h-full bg-card/50 backdrop-blur-sm hover:bg-card/70 transition-colors" />
                     </div>
 
                     {/* Back side - image */}
                     <div
-                      className="absolute inset-0 rounded-lg overflow-hidden"
+                      className="absolute inset-0 overflow-hidden"
                       style={{
                         backfaceVisibility: "hidden",
                         WebkitBackfaceVisibility: "hidden",
