@@ -89,6 +89,8 @@ const ChocolateGrid = () => {
               <div key={rowIndex} className="flex gap-px">
                 {row.map((card, cardIndex) => {
                   const index = rowIndex * 4 + cardIndex;
+                  const isLeftColumn = cardIndex === 0;
+                  const isRightColumn = cardIndex === 1;
                   return (
                     <div key={cardIndex} className="aspect-square w-28 sm:w-32 md:w-40 lg:w-48">
                       {card ? (
@@ -106,11 +108,13 @@ const ChocolateGrid = () => {
                           >
                             {/* Front side - closed card */}
                             <div
-                              className="absolute inset-0 border border-border flex items-center justify-center"
+                              className="absolute inset-0 flex items-center justify-center"
                               style={{
                                 backfaceVisibility: "hidden",
                                 WebkitBackfaceVisibility: "hidden",
-                                background: 'linear-gradient(135deg, rgba(0,0,0,0.9), rgba(0,0,0,0.7))'
+                                background: 'linear-gradient(135deg, rgba(0,0,0,0.9), rgba(0,0,0,0.7))',
+                                borderRight: isLeftColumn ? '1px solid rgba(255,255,255,0.2)' : 'none',
+                                borderLeft: isRightColumn ? '1px solid rgba(255,255,255,0.2)' : 'none'
                               }}
                             >
                               <div className="w-full h-full backdrop-blur-sm hover:opacity-80 transition-opacity" style={{ backgroundColor: '#000000' }} />
