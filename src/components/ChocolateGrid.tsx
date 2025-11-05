@@ -83,7 +83,7 @@ const ChocolateGrid = () => {
                 {row.map((card, cardIndex) => {
                   const index = rowIndex * 4 + cardIndex;
                   return (
-                    <div key={cardIndex} className="aspect-square w-32 sm:w-40 md:w-48 lg:w-56">
+                    <div key={cardIndex} className="aspect-square w-28 sm:w-32 md:w-40 lg:w-48">
                       {card ? (
                         <div
                           className="w-full h-full cursor-pointer"
@@ -136,7 +136,7 @@ const ChocolateGrid = () => {
           <div className="flex flex-col justify-start gap-32 pt-8">
             <div className={`transition-opacity duration-200 ${currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
               <div
-                className="text-4xl md:text-5xl lg:text-6xl"
+                className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
                 Do
@@ -144,7 +144,7 @@ const ChocolateGrid = () => {
             </div>
             <div className={`transition-opacity duration-200 ${currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
               <div
-                className="text-4xl md:text-5xl lg:text-6xl"
+                className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
                 or
@@ -152,7 +152,7 @@ const ChocolateGrid = () => {
             </div>
             <div className={`transition-opacity duration-200 ${currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
               <div
-                className="text-4xl md:text-5xl lg:text-6xl"
+                className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
                 love?
