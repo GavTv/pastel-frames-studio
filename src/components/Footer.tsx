@@ -1,5 +1,3 @@
-import FooterAnimation from "./FooterAnimation";
-
 const Footer = () => {
   return (
     <footer className="relative py-12 overflow-hidden border-t border-primary/20">
@@ -22,8 +20,6 @@ const Footer = () => {
           © 2025 Все права зарезервированы
         </p>
       </div>
-      
-      <FooterAnimation />
     </footer>
   );
 };
