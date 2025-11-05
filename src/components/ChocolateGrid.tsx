@@ -68,7 +68,7 @@ const ChocolateGrid = () => {
                 {row.map((card, cardIndex) => {
                   const index = rowIndex * 4 + cardIndex;
                   return (
-                    <div key={cardIndex} className="aspect-square w-24 sm:w-28 md:w-32 lg:w-40">
+                    <div key={cardIndex} className="aspect-square w-32 sm:w-40 md:w-48 lg:w-56">
                       {card ? (
                         <div
                           className="w-full h-full cursor-pointer"

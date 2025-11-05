@@ -4,10 +4,7 @@ const AnimatedText = () => {
   const words = [
     "Do",
     "or",
-    "love?",
-    "Or",
-    "maybe",
-    "yes?"
+    "love?"
   ];
   
   const [currentIndex, setCurrentIndex] = useState(0);
