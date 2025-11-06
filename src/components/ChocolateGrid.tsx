@@ -8,8 +8,8 @@ const ChocolateGrid = () => {
   const [currentCycle, setCurrentCycle] = useState(0);
 
   const wordSets = [
-    ["Do", "or", "love?"],
-    ["Or", "maybe", "yes?"]
+    ["Do", "you", "love?"],
+    ["You", "maybe", "yes?"]
   ];
 
   useEffect(() => {

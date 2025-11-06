@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 const AnimatedText = () => {
   const words = [
     "Do",
-    "or",
+    "you",
     "love?"
   ];
   
