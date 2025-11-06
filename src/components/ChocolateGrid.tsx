@@ -9,7 +9,7 @@ const ChocolateGrid = () => {
 
   const wordSets = [
     ["Do", "you", "love?"],
-    ["You", "maybe", "yes?"]
+    ["Or", "maybe", "yes?"]
   ];
 
   useEffect(() => {
