@@ -17,7 +17,7 @@ const Footer = () => {
         <div className="w-20 h-0.5 bg-gradient-to-r from-primary to-accent mx-auto mb-6" />
         
         <p className="text-lg text-muted-foreground uppercase tracking-widest">
-          © 2025 время Все права зарезервированы
+          2025 время
         </p>
       </div>
     </footer>
