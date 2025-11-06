@@ -10,14 +10,14 @@ const Footer = () => {
       <div className="container mx-auto px-6 text-center relative z-10">
         <div className="mb-6">
           <div className="text-5xl font-black bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent uppercase tracking-wider">
-            Portfolio
+            not not non not
           </div>
         </div>
         
         <div className="w-20 h-0.5 bg-gradient-to-r from-primary to-accent mx-auto mb-6" />
         
         <p className="text-lg text-muted-foreground uppercase tracking-widest">
-          © 2025 Все права зарезервированы
+          © 2025 время Все права зарезервированы
         </p>
       </div>
     </footer>
