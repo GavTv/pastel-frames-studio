@@ -15,7 +15,7 @@ const EllipseText = () => {
     gsap.set(path, { attr: { fill: "none", id: pathId, stroke: "none" } });
 
     // Insert text and textPath elements
-    const text = " почему такая красота нас заставляет мучиться а не любить  ";
+    const text = " почему такая красота нас заставляет мучиться и любить  ";
     const textElement = document.createElementNS("http://www.w3.org/2000/svg", "text");
     
     const textPath1 = document.createElementNS("http://www.w3.org/2000/svg", "textPath");
