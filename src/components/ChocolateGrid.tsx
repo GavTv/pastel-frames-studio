@@ -1,10 +1,13 @@
 import { useState, useEffect } from "react";
 import photoPuzzle from "@/assets/photo-puzzle.jpeg";
+import puzzleVideo from "@/assets/puzzle-video.mp4";
+import VideoModal from "./VideoModal";
 
 const ChocolateGrid = () => {
   const [flippedCards, setFlippedCards] = useState<Set<number>>(new Set());
   const [currentIndex, setCurrentIndex] = useState(0);
   const [currentCycle, setCurrentCycle] = useState(0);
+  const [selectedCard, setSelectedCard] = useState<number | null>(null);
 
   const wordSets = [
     ["Do", "or", "love?"],
@@ -60,6 +63,7 @@ const ChocolateGrid = () => {
       }
       return newSet;
     });
+    setSelectedCard(id);
   };
 
   // Calculate position for each card in the grid to show different parts of the image
@@ -80,8 +84,14 @@ const ChocolateGrid = () => {
   ];
 
   return (
-    <section className="py-12 md:py-20 px-2 md:px-4" style={{ backgroundColor: '#000000' }}>
-      <div className="max-w-sm sm:max-w-md md:max-w-5xl lg:max-w-7xl mx-auto">
+    <>
+      <VideoModal
+        isOpen={selectedCard !== null}
+        onClose={() => setSelectedCard(null)}
+        videoSrc={puzzleVideo}
+      />
+      <section className="py-12 md:py-20 px-2 md:px-4" style={{ backgroundColor: '#000000' }}>
+        <div className="max-w-sm sm:max-w-md md:max-w-5xl lg:max-w-7xl mx-auto">
         <div className="flex gap-8 items-start">
           {/* Cards Grid */}
           <div className="flex flex-col gap-0">
@@ -178,6 +188,7 @@ const ChocolateGrid = () => {
         </div>
       </div>
     </section>
+    </>
   );
 };
 
