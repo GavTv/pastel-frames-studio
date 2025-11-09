@@ -37,50 +37,21 @@ const ChocolateGrid = () => {
         <div className="flex gap-8 items-start">
           {/* Single Large Card */}
           <div 
-            className="cursor-pointer w-[450px] h-[600px] md:w-[500px] md:h-[650px] lg:w-[550px] lg:h-[700px]"
+            className="relative cursor-pointer w-[450px] h-[600px] md:w-[500px] md:h-[650px] lg:w-[550px] lg:h-[700px] rounded-3xl overflow-hidden"
             onClick={handleCardClick}
-            style={{ perspective: "1000px" }}
           >
-            <div
-              className="relative w-full h-full transition-transform duration-700 ease-in-out"
-              style={{
-                transformStyle: "preserve-3d",
-                transform: isFlipped ? "rotateY(180deg)" : "rotateY(0deg)"
-              }}
-            >
-              {/* Front side - closed card */}
-              <div
-                className="absolute inset-0 flex items-center justify-center"
-                style={{
-                  backfaceVisibility: "hidden",
-                  WebkitBackfaceVisibility: "hidden",
-                  background: 'linear-gradient(135deg, rgba(0,0,0,0.9), rgba(0,0,0,0.7))',
-                }}
-              >
-                <div className="w-full h-full backdrop-blur-sm hover:opacity-80 transition-opacity flex items-center justify-center" style={{ backgroundColor: '#000000' }}>
-                  <span className="text-white text-7xl md:text-8xl lg:text-9xl font-bold">X</span>
-                </div>
-              </div>
-
-              {/* Back side - video */}
-              <div
-                className="absolute inset-0 overflow-hidden"
-                style={{
-                  backfaceVisibility: "hidden",
-                  WebkitBackfaceVisibility: "hidden",
-                  transform: "rotateY(180deg)"
-                }}
-              >
-                <video
-                  src={puzzleVideo}
-                  className="w-full h-full object-cover"
-                  autoPlay
-                  loop
-                  muted
-                  playsInline
-                />
-              </div>
-            </div>
+            <video
+              src={puzzleVideo}
+              className="w-full h-full object-cover"
+              autoPlay
+              loop
+              muted
+              playsInline
+            />
+            <div 
+              className={`absolute inset-0 backdrop-blur-xl transition-opacity duration-700 ${isFlipped ? 'opacity-0' : 'opacity-100'}`}
+              style={{ backgroundColor: 'rgba(0,0,0,0.3)' }}
+            />
           </div>
           
           {/* Animated Text Block - 3 positions for words */}
