@@ -58,7 +58,7 @@ const ChocolateGrid = () => {
           <div className="flex flex-col justify-start gap-32 pt-8">
             <div className={`transition-opacity duration-700 ${currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
               <div
-                className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+                className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
                 {wordSets[currentCycle][0]}
@@ -66,7 +66,7 @@ const ChocolateGrid = () => {
             </div>
             <div className={`transition-opacity duration-700 ${currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
               <div
-                className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+                className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
                 {wordSets[currentCycle][1]}
@@ -74,7 +74,7 @@ const ChocolateGrid = () => {
             </div>
             <div className={`transition-opacity duration-700 ${currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
               <div
-                className="text-5xl md:text-6xl lg:text-7xl xl:text-8xl"
+                className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
                 {wordSets[currentCycle][2]}
