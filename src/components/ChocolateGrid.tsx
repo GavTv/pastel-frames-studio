@@ -55,26 +55,26 @@ const ChocolateGrid = () => {
           </div>
           
           {/* Animated Text Block - 3 positions for words */}
-          <div className="flex flex-col justify-start gap-32 pt-8 min-w-[400px]">
-            <div className={`transition-opacity duration-700 ${currentIndex === 0 ? "opacity-100" : "opacity-0"}`}>
+          <div className="flex flex-col justify-start gap-24 pt-8 min-w-[300px]">
+            <div className={`transition-opacity duration-700 ${currentIndex === 0 ? "opacity-100" : "opacity-0"} absolute`}>
               <div
-                className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl"
+                className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl whitespace-nowrap"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
                 {wordSets[currentCycle][0]}
               </div>
             </div>
-            <div className={`transition-opacity duration-700 ${currentIndex === 1 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-700 ${currentIndex === 1 ? "opacity-100" : "opacity-0"} absolute`} style={{ top: '150px' }}>
               <div
-                className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl"
+                className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl whitespace-nowrap"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
                 {wordSets[currentCycle][1]}
               </div>
             </div>
-            <div className={`transition-opacity duration-700 ${currentIndex === 2 ? "opacity-100" : "opacity-0"}`}>
+            <div className={`transition-opacity duration-700 ${currentIndex === 2 ? "opacity-100" : "opacity-0"} absolute`} style={{ top: '300px' }}>
               <div
-                className="text-3xl md:text-4xl lg:text-5xl xl:text-6xl"
+                className="text-4xl md:text-5xl lg:text-6xl xl:text-7xl whitespace-nowrap"
                 style={{ fontFamily: "'Gretchen Fuemen', cursive" }}
               >
                 {wordSets[currentCycle][2]}
