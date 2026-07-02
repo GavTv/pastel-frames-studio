@@ -72,7 +72,7 @@ const DotsAnimation = () => {
 
   return (
     <section
-      className="pt-[104rem] md:pt-[110rem] pb-[98rem] md:pb-[102rem] flex items-center justify-center"
+      className="pt-[64rem] md:pt-[70rem] pb-[58rem] md:pb-[62rem] flex items-center justify-center"
       style={{ backgroundColor: "#000000" }}
     >
       <svg
