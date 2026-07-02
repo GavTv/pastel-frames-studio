@@ -15,6 +15,7 @@ const Index = () => {
       <PhotoGrid />
       <VerticalText2 />
       <ChocolateGrid />
+      <DotsAnimation />
       <EllipseText />
       <Footer />
     </div>
