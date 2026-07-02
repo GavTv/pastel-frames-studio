@@ -168,7 +168,7 @@ const ImageScrollStrip = () => {
   }, []);
 
   return (
-    <section ref={sectionRef} style={{ backgroundColor: "#000000", marginTop: "48rem" }}>
+    <section ref={sectionRef} style={{ backgroundColor: "#000000", marginTop: "96rem" }}>
       <div
         ref={scrollContainerRef}
         className="image-scroll-container"
