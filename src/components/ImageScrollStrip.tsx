@@ -94,7 +94,7 @@ const ImageScrollStrip = () => {
       const len = imageContainers.length;
       for (let i = 0; i < len; i++) {
         const container = imageContainers[i];
-        const imageY = cumulativeHeights[i] + scrollY + pageDrift;
+        const imageY = cumulativeHeights[i] + pageDrift;
         const waveOffset =
           Math.sin(imageY * waveConfig.frequency + (i % numImages) * 0.1 + waveConfig.phase) *
           waveConfig.amplitude;
