@@ -86,7 +86,7 @@ const DotsAnimation = () => {
         </mask>
         <g className="col">
           <g className="box" mask="url(#dots-m)">
-            <circle cx="5" cy="5" r="3.3" fill="#fff" />
+            <circle cx="5" cy="5" r="2" fill="#fff" />
           </g>
         </g>
       </svg>
