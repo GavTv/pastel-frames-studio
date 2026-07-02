@@ -138,6 +138,7 @@ const ImageScrollStrip = () => {
       const maxProgressScroll = Math.max(1, section!.offsetHeight - window.innerHeight);
       const progress = Math.min(1, Math.max(0, -rect.top / maxProgressScroll));
       scrollY = -scrollDistance * progress;
+      pageDrift = -rect.top;
       updatePositions();
     }
 
