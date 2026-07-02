@@ -169,13 +169,8 @@ const ImageScrollStrip = () => {
     }
 
     function handleWheel(e: WheelEvent) {
-      const delta = e.deltaY;
-      const { min, max } = getScrollBounds();
-      // Let the page scroll through when the strip reaches its bounds
-      if ((delta > 0 && scrollY <= min) || (delta < 0 && scrollY >= max)) {
-        return;
-      }
       e.preventDefault();
+      const delta = e.deltaY;
       wheelAccumulator += delta;
       if (Math.sign(wheelAccumulator) !== Math.sign(delta)) {
         wheelAccumulator = delta;
