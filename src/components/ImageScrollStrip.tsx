@@ -1,7 +1,4 @@
 import { useEffect, useRef } from "react";
-
-const SCROLL_SPEED = 0.45;
-const WHEEL_THRESHOLD = 5;
 const waveConfig = {
   amplitude: 40,
   frequency: 0.006,
@@ -27,42 +24,28 @@ const imageUrls = [
 ];
 
 const ImageScrollStrip = () => {
+  const sectionRef = useRef<HTMLElement>(null);
   const scrollContainerRef = useRef<HTMLDivElement>(null);
   const imageStripRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const section = sectionRef.current;
     const scrollContainer = scrollContainerRef.current;
     const imageStrip = imageStripRef.current;
-    if (!scrollContainer || !imageStrip) return;
+    if (!section || !scrollContainer || !imageStrip) return;
 
     let scrollY = 0;
-    let velocity = 0;
-    let animationId: number | null = null;
     const imageContainers: HTMLDivElement[] = [];
     const imageHeights: number[] = [];
     let isInitialized = false;
     let cumulativeHeights: number[] = [];
     let totalStripHeight = 0;
-    let isDragging = false;
-    let startY = 0;
-    let startScrollY = 0;
-    let lastMoveY = 0;
-    let wheelAccumulator = 0;
+    let scrollDistance = 0;
+    let frameId: number | null = null;
 
-    function getScrollBounds() {
-      const viewportHeight = scrollContainer!.clientHeight;
-      const minScrollY = Math.min(0, viewportHeight - totalStripHeight);
-      return { min: minScrollY, max: 0 };
-    }
-
-    function clampScrollY() {
-      const { min, max } = getScrollBounds();
-      const prev = scrollY;
-      scrollY = Math.max(min, Math.min(max, scrollY));
-      if (scrollY !== prev) {
-        if (scrollY <= min && velocity < 0) velocity = 0;
-        if (scrollY >= max && velocity > 0) velocity = 0;
-      }
+    function syncSectionHeight() {
+      scrollDistance = Math.max(0, totalStripHeight - window.innerHeight);
+      section!.style.height = `${window.innerHeight + scrollDistance}px`;
     }
 
     function createImageContainers() {
@@ -98,12 +81,12 @@ const ImageScrollStrip = () => {
       totalStripHeight = cumul;
       scrollY = 0;
       isInitialized = true;
-      updatePositions();
+      syncSectionHeight();
+      syncWithPageScroll();
     }
 
     function updatePositions() {
       if (!isInitialized) return;
-      clampScrollY();
       const numImages = imageUrls.length;
       imageStrip!.style.transform = `translateX(-50%) translateY(${scrollY}px)`;
       const len = imageContainers.length;
@@ -114,27 +97,6 @@ const ImageScrollStrip = () => {
           Math.sin(imageY * waveConfig.frequency + (i % numImages) * 0.1 + waveConfig.phase) *
           waveConfig.amplitude;
         container.style.transform = `translateX(${waveOffset}px)`;
-      }
-    }
-
-    function animate() {
-      velocity *= 0.94;
-      if (Math.abs(velocity) < 0.1) {
-        velocity = 0;
-        if (animationId) {
-          cancelAnimationFrame(animationId);
-          animationId = null;
-        }
-        return;
-      }
-      scrollY += velocity;
-      updatePositions();
-      animationId = requestAnimationFrame(animate);
-    }
-
-    function startAnimation() {
-      if (!animationId && Math.abs(velocity) > 0.1) {
-        animationId = requestAnimationFrame(animate);
       }
     }
 
@@ -168,112 +130,51 @@ const ImageScrollStrip = () => {
       checkDone();
     }
 
-    function handleWheel(e: WheelEvent) {
-      const delta = e.deltaY;
-      const { min, max } = getScrollBounds();
-      // Let the page scroll through when the strip reaches its bounds
-      if ((delta > 0 && scrollY <= min) || (delta < 0 && scrollY >= max)) {
-        return;
-      }
-      e.preventDefault();
-      wheelAccumulator += delta;
-      if (Math.sign(wheelAccumulator) !== Math.sign(delta)) {
-        wheelAccumulator = delta;
-        return;
-      }
-      if (Math.abs(wheelAccumulator) < WHEEL_THRESHOLD) {
-        return;
-      }
-      const sensitivity = 1.2 * SCROLL_SPEED;
-      const finalDelta = wheelAccumulator * sensitivity;
-      velocity -= finalDelta;
-      const maxVelocity = 25 * SCROLL_SPEED;
-      velocity = Math.max(-maxVelocity, Math.min(maxVelocity, velocity));
-      wheelAccumulator = 0;
-      startAnimation();
-    }
-
-    function handleMouseDown(e: MouseEvent | TouchEvent) {
-      isDragging = true;
-      startY = "touches" in e ? e.touches[0].clientY : e.clientY;
-      startScrollY = scrollY;
-      lastMoveY = startY;
-      scrollContainer!.classList.add("dragging");
-      velocity = 0;
-      wheelAccumulator = 0;
-      if (animationId) {
-        cancelAnimationFrame(animationId);
-        animationId = null;
-      }
-      e.preventDefault();
-    }
-
-    function handleMouseMove(e: MouseEvent | TouchEvent) {
-      if (!isDragging) return;
-      const currentY = "touches" in e ? e.touches[0].clientY : e.clientY;
-      const deltaY = currentY - startY;
-      scrollY = startScrollY + deltaY;
+    function syncWithPageScroll() {
+      if (!isInitialized) return;
+      const rect = section!.getBoundingClientRect();
+      const maxProgressScroll = Math.max(1, section!.offsetHeight - window.innerHeight);
+      const progress = Math.min(1, Math.max(0, -rect.top / maxProgressScroll));
+      scrollY = -scrollDistance * progress;
       updatePositions();
-      velocity = (currentY - lastMoveY) * 0.6 * SCROLL_SPEED;
-      lastMoveY = currentY;
     }
 
-    function handleMouseUp() {
-      if (!isDragging) return;
-      isDragging = false;
-      scrollContainer!.classList.remove("dragging");
-      if (Math.abs(velocity) > 0.3) {
-        startAnimation();
-      } else {
-        velocity = 0;
-      }
+    function requestScrollSync() {
+      if (frameId !== null) return;
+      frameId = requestAnimationFrame(() => {
+        frameId = null;
+        syncWithPageScroll();
+      });
     }
 
     function handleResize() {
-      updatePositions();
-    }
-
-    function handleContextMenu(e: Event) {
-      e.preventDefault();
+      syncSectionHeight();
+      syncWithPageScroll();
     }
 
     init();
 
-    scrollContainer.addEventListener("wheel", handleWheel, { passive: false });
-    scrollContainer.addEventListener("mousedown", handleMouseDown);
-    scrollContainer.addEventListener("touchstart", handleMouseDown, { passive: false });
-    document.addEventListener("mousemove", handleMouseMove);
-    document.addEventListener("touchmove", handleMouseMove, { passive: false });
-    document.addEventListener("mouseup", handleMouseUp);
-    document.addEventListener("touchend", handleMouseUp);
+    window.addEventListener("scroll", requestScrollSync, { passive: true });
     window.addEventListener("resize", handleResize);
-    scrollContainer.addEventListener("contextmenu", handleContextMenu);
 
     return () => {
-      if (animationId) cancelAnimationFrame(animationId);
-      scrollContainer.removeEventListener("wheel", handleWheel);
-      scrollContainer.removeEventListener("mousedown", handleMouseDown);
-      scrollContainer.removeEventListener("touchstart", handleMouseDown);
-      document.removeEventListener("mousemove", handleMouseMove);
-      document.removeEventListener("touchmove", handleMouseMove);
-      document.removeEventListener("mouseup", handleMouseUp);
-      document.removeEventListener("touchend", handleMouseUp);
+      if (frameId) cancelAnimationFrame(frameId);
+      window.removeEventListener("scroll", requestScrollSync);
       window.removeEventListener("resize", handleResize);
-      scrollContainer.removeEventListener("contextmenu", handleContextMenu);
     };
   }, []);
 
   return (
-    <section style={{ backgroundColor: "#000000" }}>
+    <section ref={sectionRef} style={{ backgroundColor: "#000000" }}>
       <div
         ref={scrollContainerRef}
         className="image-scroll-container"
         style={{
-          position: "relative",
+          position: "sticky",
+          top: 0,
           width: "100%",
           height: "100vh",
           overflow: "hidden",
-          cursor: "grab",
         }}
       >
         <div
