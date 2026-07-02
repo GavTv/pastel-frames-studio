@@ -79,7 +79,7 @@ const DotsAnimation = () => {
         ref={stageRef}
         className="stage"
         viewBox="-12 0 122 108"
-        style={{ width: "32%", height: "auto", overflow: "visible", fill: "#000" }}
+        style={{ width: "40%", height: "auto", overflow: "visible", fill: "#000" }}
       >
         <mask id="dots-m">
           <rect width="10" height="10" fill="#fff" />
