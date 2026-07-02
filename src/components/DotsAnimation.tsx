@@ -78,8 +78,8 @@ const DotsAnimation = () => {
       <svg
         ref={stageRef}
         className="stage"
-        viewBox="0 0 98 108"
-        style={{ width: "32%", height: "auto", overflow: "hidden", fill: "#000" }}
+        viewBox="-12 -12 122 132"
+        style={{ width: "32%", height: "auto", overflow: "visible", fill: "#000" }}
       >
         <mask id="dots-m">
           <rect width="10" height="10" fill="#fff" />
