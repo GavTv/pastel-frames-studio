@@ -3,6 +3,7 @@ import VerticalText from "@/components/VerticalText";
 import PhotoGrid from "@/components/PhotoGrid";
 import VerticalText2 from "@/components/VerticalText2";
 import ChocolateGrid from "@/components/ChocolateGrid";
+import DotsAnimation from "@/components/DotsAnimation";
 import EllipseText from "@/components/EllipseText";
 import Footer from "@/components/Footer";
 
